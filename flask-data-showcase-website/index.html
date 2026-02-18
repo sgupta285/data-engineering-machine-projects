@@ -1,0 +1,35 @@
+<html>
+  <head>
+    <script src="https://code.jquery.com/jquery-3.4.1.js"></script>
+    <script>
+      function subscribe() {
+        var email = prompt("What is your email?", "user@example.com");
+        $.post({
+          type: "POST",
+          url: "email",
+          data: email,
+          contentType: "application/text; charset=utf-8",
+          dataType: "json"
+        }).done(function(data) {
+          alert(data);
+        }).fail(function(data) {
+          alert("POST failed");
+        });
+      }
+    </script>
+    <style>
+      .variantA { color: blue; }
+      .variantB { color: red;  }
+    </style>
+  </head>
+  <body>
+    <h1 id="title" class="variantA">Welcome A</h1>
+    <p>Enjoy the data.</p>
+    <p><a id="browseLink" href="browse.html">Browse</a> | <a id="donateLink" href="donate.html?from=A">Donate</a></p>
+    <button onclick="subscribe()">Subscribe</button>
+    <br><br>
+    <img src="dashboard1.svg"><br><br>
+    <img src="dashboard1.svg?bins=100"><br><br>
+    <img src="dashboard2.svg"><br><br>
+  </body>
+</html>
